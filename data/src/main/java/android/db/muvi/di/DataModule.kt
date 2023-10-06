@@ -16,13 +16,10 @@
 
 package android.db.muvi.di
 
-import android.content.Context
 import android.util.Log
-import androidx.room.Room
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.android.Android
@@ -65,9 +62,12 @@ class DataModule {
                 level = LogLevel.ALL
             }
 
-            install(DefaultRequest){
+            install(DefaultRequest) {
                 header("accept", "application/json")
-                header("Authorization", "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MWZjODkzNjBkYjZhZGViYjJkZDBkYWFjZmNhMDFmNiIsInN1YiI6IjY1MWQ1N2JiOGMyMmMwMDEyMDU0YWNkMyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.GPWzlFwsRyobO-5z4hV9P8RUAcYeAPk8e0asYsYp2o4")
+                header(
+                    "Authorization",
+                    "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MWZjODkzNjBkYjZhZGViYjJkZDBkYWFjZmNhMDFmNiIsInN1YiI6IjY1MWQ1N2JiOGMyMmMwMDEyMDU0YWNkMyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.GPWzlFwsRyobO-5z4hV9P8RUAcYeAPk8e0asYsYp2o4"
+                )
             }
         }
     }

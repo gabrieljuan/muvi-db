@@ -72,4 +72,7 @@ dependencies {
     implementation(libs.ktor.content.negotiation)
     implementation(libs.ktor.logging)
     implementation(libs.kotlinx.serialization)
+
+    // Project
+    implementation(project(":core"))
 }

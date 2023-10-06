@@ -51,6 +51,7 @@ android {
 
 dependencies {
     api(project(":data"))
+    api(project(":core"))
 
     // Arch Components
     implementation(libs.hilt.android)

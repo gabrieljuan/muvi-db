@@ -28,11 +28,12 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Multimodule template"
+rootProject.name = "muvi-db"
 
 include(":app")
 include(":domain")
 include(":data")
+include(":core")
 include(":core-testing")
 include(":core-ui")
 include(":feature-muvilist")
