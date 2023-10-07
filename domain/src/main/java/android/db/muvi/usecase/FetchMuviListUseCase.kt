@@ -10,9 +10,11 @@ import kotlinx.coroutines.CoroutineDispatcher
 class FetchMuviListUseCase(
     coroutineDispatcher: CoroutineDispatcher,
     private val repository: MuviDbRepository,
-) : BaseUseCase<Nothing, List<Muvi>, FetchMuviListUseCaseResult>(coroutineDispatcher) {
-    override suspend fun execute(param: Nothing?): DataResult<List<Muvi>> =
-        repository.fetchMuviList()
+) : BaseUseCase<FetchMuviListUseCase.Param, List<Muvi>, FetchMuviListUseCaseResult>(coroutineDispatcher) {
+    override suspend fun execute(param: Param?): DataResult<List<Muvi>> {
+        if(param == null) throw IllegalArgumentException("Param cannot be null")
+        return repository.fetchMuviList(param.genre)
+    }
 
 
     override suspend fun DataResult<List<Muvi>>.transformToUseCaseResult(): FetchMuviListUseCaseResult =
@@ -28,6 +30,7 @@ class FetchMuviListUseCase(
             is DataResult.Exception -> FetchMuviListUseCaseResult.Failed
         }
 
+    data class Param(val genre: String)
 }
 
 sealed interface FetchMuviListUseCaseResult : ActionResult {

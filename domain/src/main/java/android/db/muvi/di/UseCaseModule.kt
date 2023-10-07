@@ -1,6 +1,7 @@
 package android.db.muvi.di
 
 import android.db.muvi.repository.MuviDbRepository
+import android.db.muvi.usecase.FetchGenreListUseCase
 import android.db.muvi.usecase.FetchMuviListUseCase
 import dagger.Module
 import dagger.Provides
@@ -21,4 +22,10 @@ class UseCaseModule {
         coroutineDispatcher: CoroutineDispatcher,
         repository: MuviDbRepository,
     ): FetchMuviListUseCase = FetchMuviListUseCase(coroutineDispatcher, repository)
+
+    @Provides
+    fun provideFetchGenreListUseCase(
+        coroutineDispatcher: CoroutineDispatcher,
+        repository: MuviDbRepository,
+    ) : FetchGenreListUseCase = FetchGenreListUseCase(coroutineDispatcher, repository)
 }

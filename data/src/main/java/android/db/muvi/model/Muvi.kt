@@ -27,4 +27,6 @@ data class Muvi(
     val voteAverage: Long,
     @SerialName("vote_count")
     val voteCount: Long
-)
+){
+    val fullPosterURL = "https://image.tmdb.org/t/p/w440_and_h660_face$posterPath"
+}

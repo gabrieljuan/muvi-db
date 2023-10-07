@@ -16,6 +16,7 @@
 
 package android.db.muvi.di
 
+import android.db.muvi.constant.MuviDbApiAuthorization
 import android.util.Log
 import dagger.Module
 import dagger.Provides
@@ -66,7 +67,7 @@ class DataModule {
                 header("accept", "application/json")
                 header(
                     "Authorization",
-                    "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MWZjODkzNjBkYjZhZGViYjJkZDBkYWFjZmNhMDFmNiIsInN1YiI6IjY1MWQ1N2JiOGMyMmMwMDEyMDU0YWNkMyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.GPWzlFwsRyobO-5z4hV9P8RUAcYeAPk8e0asYsYp2o4"
+                    MuviDbApiAuthorization.API_BEARER_AUTH
                 )
             }
         }
