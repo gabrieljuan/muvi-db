@@ -7,8 +7,9 @@ import android.db.muvi.usecase.FetchMuviListUseCase
 import android.db.muvi.usecase.FetchMuviListUseCaseResult
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
+import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-
+@HiltViewModel
 class MuviListViewModel @Inject constructor(
     private val fetchMuviListUseCase: FetchMuviListUseCase,
 ) : BaseViewModel<MuviListViewState, MuviListViewAction>(MuviListViewState()) {
@@ -23,12 +24,12 @@ class MuviListViewModel @Inject constructor(
     override fun handleAction(action: MuviListViewAction): LiveData<ActionResult> =
         liveData(viewModelDispatcher) {
             when (action) {
-                MuviListViewAction.Init -> {
+                is MuviListViewAction.Init -> {
                     emit(MuviListActionResult.ShowLoading)
-                    emit(fetchMuviListUseCase.getResult())
+                    emit(fetchMuviListUseCase.getResult(FetchMuviListUseCase.Param(action.genre)))
                 }
 
-                is MuviListViewAction.OnFilterClick -> TODO()
+                is MuviListViewAction.OnMuviClick -> TODO()
             }
         }
 

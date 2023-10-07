@@ -12,8 +12,8 @@ data class MuviListViewState(
 ) : ViewState
 
 sealed interface MuviListViewAction : ViewAction {
-    object Init : MuviListViewAction
-    data class OnFilterClick(val filterId: Int) : MuviListViewAction
+    data class Init(val genre: String) : MuviListViewAction
+    data class OnMuviClick(val muviId: Long) : MuviListViewAction
 }
 
 sealed interface MuviListActionResult : ActionResult {

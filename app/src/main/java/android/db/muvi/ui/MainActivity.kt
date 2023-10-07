@@ -16,15 +16,21 @@
 
 package android.db.muvi.ui
 
+import android.db.muvi.navigation.MuviListNavigationRoute
+import android.db.muvi.navigation.muviListNavGraph
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
+import com.template.core.ui.theme.MyApplicationTheme
 import dagger.hilt.android.AndroidEntryPoint
-import android.template.core.ui.MyApplicationTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -37,9 +43,30 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MainNavigation()
+                    val startDestination = MuviListNavigationRoute.MUVI_LIST_NAV_GRAPH_ROUTE
+                    val navController = rememberNavController()
+
+                    AppNavHost(
+                        navController = navController,
+                        startDestination = startDestination,
+                    )
                 }
             }
         }
+    }
+}
+
+@Composable
+fun AppNavHost(
+    navController: NavHostController,
+    startDestination: String,
+    modifier: Modifier = Modifier,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        modifier = modifier,
+    ) {
+        muviListNavGraph(navController)
     }
 }
