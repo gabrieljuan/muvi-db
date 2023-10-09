@@ -1,5 +1,6 @@
 package android.db.muvi.navigation
 
+import android.db.muvi.genre.ui.GenreListRoute
 import android.db.muvi.list.ui.MuviListRoute
 import android.db.muvi.navigation.MuviListNavigationRoute.MUVI_GENRE_LIST_ROUTE
 import android.db.muvi.navigation.MuviListNavigationRoute.MUVI_LIST_GENRE_ID_ARGS
@@ -17,7 +18,7 @@ fun NavGraphBuilder.muviListNavGraph(navController: NavController) {
         route = MUVI_LIST_NAV_GRAPH_ROUTE,
     ){
         composable(route = MUVI_GENRE_LIST_ROUTE) {
-
+            GenreListRoute(navController = navController)
         }
         composable(route = MUVI_LIST_ROUTE) {backStackEntry ->
             val genreId = backStackEntry.arguments?.getString(MUVI_LIST_GENRE_ID_ARGS).orEmpty()

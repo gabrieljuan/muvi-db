@@ -1,6 +1,9 @@
 package android.db.muvi.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Genre(
-    val id: String,
+    val id: Long,
     val name: String,
 )

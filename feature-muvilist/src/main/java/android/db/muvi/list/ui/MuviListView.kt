@@ -40,6 +40,7 @@ fun MuviListRoute(
     }
 
     MuviListScreen(
+        modifier = modifier,
         muviList = viewState.muviList,
         onMuviClick = {
             viewModel.onAction(MuviListViewAction.OnMuviClick(it))

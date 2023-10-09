@@ -5,28 +5,29 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Muvi(
-    val adult: Boolean,
+    val adult: Boolean = false,
     @SerialName("backdrop_path")
-    val backdropPath: String,
+    val backdropPath: String = "",
     @SerialName("genre_ids")
-    val genreIDS: List<Long>,
-    val id: Long,
+    val genreIDS: List<Long> = listOf(),
+    val id: Long = -1,
     @SerialName("original_language")
-    val originalLanguage: String,
+    val originalLanguage: String = "",
     @SerialName("original_title")
-    val originalTitle: String,
-    val overview: String,
-    val popularity: Double,
+    val originalTitle: String = "",
+    val overview: String = "",
+    val popularity: Double = 0.0,
     @SerialName("poster_path")
-    val posterPath: String,
+    val posterPath: String = "",
     @SerialName("release_date")
-    val releaseDate: String,
-    val title: String,
-    val video: Boolean,
+    val releaseDate: String = "",
+    val title: String = "",
+    val video: Boolean = false,
     @SerialName("vote_average")
-    val voteAverage: Long,
+    val voteAverage: Double = 0.0,
     @SerialName("vote_count")
-    val voteCount: Long
+    val voteCount: Long = 0,
 ){
     val fullPosterURL = "https://image.tmdb.org/t/p/w440_and_h660_face$posterPath"
+    val fullBackdropURL = "https://image.tmdb.org/t/p/w640_and_h360_face$backdropPath"
 }

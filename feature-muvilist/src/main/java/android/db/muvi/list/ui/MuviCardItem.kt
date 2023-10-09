@@ -2,10 +2,10 @@
 
 package android.db.muvi.list.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -31,7 +31,6 @@ fun MuviCardItem(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .wrapContentHeight()
             .padding(horizontal = 16.dp, vertical = 4.dp),
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(
@@ -42,26 +41,40 @@ fun MuviCardItem(
         ),
         onClick = onCardClick,
     ) {
-        AsyncImage(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(0.6f),
-            model = muviPosterURL,
-            contentDescription = "movie poster",
-            placeholder = ColorPainter(AppColor.mist40),
-            error = ColorPainter(AppColor.mist40),
-        )
-        Text(
-            modifier = Modifier.padding(top = 8.dp),
-            text = muviName,
-            color = Color.Black,
-            style = AppTypography.contentMediumBold,
-        )
-        Text(
-            modifier = Modifier.padding(top = 8.dp),
-            text = muviReleaseDate,
-            color = AppColor.mist80,
-            style = AppTypography.contentMediumRegular,
-        )
+        Column(
+            modifier = Modifier.padding(
+                bottom = 8.dp,
+            )
+        ) {
+            AsyncImage(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(0.6f),
+                model = muviPosterURL,
+                contentDescription = "movie poster",
+                placeholder = ColorPainter(AppColor.mist40),
+                error = ColorPainter(AppColor.mist40),
+            )
+            Text(
+                modifier = Modifier.padding(
+                    top = 8.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                ),
+                text = muviName,
+                color = Color.Black,
+                style = AppTypography.contentMediumBold,
+            )
+            Text(
+                modifier = Modifier.padding(
+                    top = 8.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                ),
+                text = muviReleaseDate,
+                color = AppColor.mist80,
+                style = AppTypography.contentMediumRegular,
+            )
+        }
     }
 }

@@ -1,5 +1,6 @@
 package android.db.muvi.core.base
 
+import android.util.Log
 import androidx.annotation.MainThread
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -26,6 +27,7 @@ abstract class BaseViewModel<VS : ViewState, VA : ViewAction>(initialState: VS) 
     protected fun getCurrentViewState(): VS = currentViewState
 
     private fun VS.updateCurrentViewState(): VS = this.also {
+        Log.d(it.javaClass.simpleName, it.toString())
         currentViewState = it
     }
 
