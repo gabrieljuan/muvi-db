@@ -38,15 +38,18 @@ class GenreListViewModel @Inject constructor(
     private fun FetchGenreListActionResult.mapFetchGenreListActionResult(): GenreListViewState =
         when (this) {
             is FetchGenreListActionResult.Success -> getCurrentViewState().copy(
-                genreList = genreList
+                genreList = genreList,
+                isLoading = false,
             )
 
             is FetchGenreListActionResult.Failed -> getCurrentViewState().copy(
-                errorMessage = "Failed to fetch genre"
+                errorMessage = "Failed to fetch genre",
+                isLoading = false,
             )
 
             is FetchGenreListActionResult.Empty -> getCurrentViewState().copy(
-                genreList = emptyList()
+                genreList = emptyList(),
+                isLoading = false,
             )
         }
 

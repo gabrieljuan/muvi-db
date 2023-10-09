@@ -14,7 +14,7 @@ class FetchMuviListUseCase(
 ) : BaseUseCase<FetchMuviListUseCase.Param, MuviList, FetchMuviListUseCaseResult>(coroutineDispatcher) {
     override suspend fun execute(param: Param?): DataResult<MuviList> {
         if(param == null) throw IllegalArgumentException("Param cannot be null")
-        return repository.fetchMuviList(param.genre)
+        return repository.fetchMuviList(param.genre, param.page.toString())
     }
 
 
@@ -31,7 +31,10 @@ class FetchMuviListUseCase(
             is DataResult.Exception -> FetchMuviListUseCaseResult.Failed
         }
 
-    data class Param(val genre: String)
+    data class Param(
+        val genre: String,
+        val page: Int,
+    )
 }
 
 sealed interface FetchMuviListUseCaseResult : ActionResult {

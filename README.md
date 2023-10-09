@@ -1,40 +1,21 @@
-Architecture starter template (multi-module)
+Muvi DB (Personal Project)
 ==================
 
-This template is compatible with the latest **stable** version of Android Studio.
+This project should be run in latest Android Development Environment
 
-![Screenshot](https://github.com/android/architecture-templates/raw/main/screenshots.png)
+![Screenshot](https://gitlab.com/gabrieljuan/muvi-db/-/raw/master/genre_list.png)
+![Screenshot](https://gitlab.com/gabrieljuan/muvi-db/-/raw/master/muvi_list.png)
+![Screenshot](https://gitlab.com/gabrieljuan/muvi-db/-/raw/master/muvi_detail.png)
 
 ## Features
 
-* Room Database
-* Hilt
-* ViewModel, read+write
-* UI in Compose, list + write (Material3)
+* Hilt Dependency Injection
+* MVVM / MVI
+* UI in Compose, infinite list, youtube player
 * Navigation
 * Repository and data source
-* Kotlin Coroutines and Flow
-* Unit tests
-* UI tests using fake data with Hilt
-
-## Usage
-
-1. Clone this branch
-
-```
-git clone https://github.com/android/architecture-templates.git --branch base
-```
-
-
-2. Run the customizer script:
-
-```
-./customizer.sh your.package.name DataItemType [MyApplication]
-```
-
-Where `your.package.name` is your app ID (should be lowercase) and `DataItemType` is used for the
-name of the screen, exposed state and data base entity (should be PascalCase). You can add an optional application name.
-
+* Kotlin Coroutines and LiveData
+* 
 # License
 
 Now in Android is distributed under the terms of the Apache License (Version 2.0). See the

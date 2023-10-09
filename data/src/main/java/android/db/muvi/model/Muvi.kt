@@ -1,9 +1,12 @@
 package android.db.muvi.model
 
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Parcelize
 data class Muvi(
     val adult: Boolean = false,
     @SerialName("backdrop_path")
@@ -27,7 +30,7 @@ data class Muvi(
     val voteAverage: Double = 0.0,
     @SerialName("vote_count")
     val voteCount: Long = 0,
-){
+) : Parcelable {
     val fullPosterURL = "https://image.tmdb.org/t/p/w440_and_h660_face$posterPath"
     val fullBackdropURL = "https://image.tmdb.org/t/p/w640_and_h360_face$backdropPath"
 }

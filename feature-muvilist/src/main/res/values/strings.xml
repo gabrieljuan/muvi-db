@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="muvi_list_title">%s Muvi</string>
+    <string name="genre_list_title">Genre List</string>
+    <string name="muvi_list_title">Muvi List</string>
+    <string name="review_label">Reviews</string>
 </resources>

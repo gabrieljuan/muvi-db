@@ -13,7 +13,8 @@ data class MuviListViewState(
 
 sealed interface MuviListViewAction : ViewAction {
     data class Init(val genre: String) : MuviListViewAction
-    data class OnMuviClick(val muviId: Long) : MuviListViewAction
+
+    object LoadMore: MuviListViewAction
 }
 
 sealed interface MuviListActionResult : ActionResult {
