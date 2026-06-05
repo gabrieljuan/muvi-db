@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.template.core.ui.theme.AppTypography
+import android.db.muvi.ui.theme.AppTypography
 
 @Composable
 fun GenreCardItem(

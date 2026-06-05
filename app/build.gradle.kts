@@ -24,7 +24,7 @@ plugins {
 }
 
 android {
-    namespace = "android.template"
+    namespace = "android.db"
     compileSdk = 34
 
     defaultConfig {

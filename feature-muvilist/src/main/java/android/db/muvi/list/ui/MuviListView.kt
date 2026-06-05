@@ -8,14 +8,21 @@ import android.db.muvi.list.viewmodel.MuviListViewModel
 import android.db.muvi.list.viewmodel.MuviListViewState
 import android.db.muvi.model.Muvi
 import android.db.muvi.navigation.MuviListNavigationRoute
-import androidx.compose.foundation.layout.Box
+import android.db.muvi.ui.navigation.navigate
+import android.db.muvi.ui.theme.AppColor
+import android.db.muvi.ui.widget.AppBar
+import android.db.muvi.ui.widget.CustomSnackbarHost
+import android.db.muvi.ui.widget.CustomSnackbarVisuals
+import android.db.muvi.ui.widget.LoadingState
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -24,18 +31,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.os.bundleOf
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.template.core.ui.navigation.navigate
-import com.template.core.ui.theme.AppColor
-import com.template.core.ui.widget.AppBar
-import com.template.core.ui.widget.CustomSnackbarHost
-import com.template.core.ui.widget.CustomSnackbarVisuals
 
 @Composable
 fun MuviListRoute(
@@ -95,6 +97,7 @@ private fun MuviListScreen(
         }
     }
     Scaffold(
+        modifier = modifier,
         containerColor = AppColor.mist20,
         topBar = {
             AppBar(
@@ -105,12 +108,21 @@ private fun MuviListScreen(
         },
         snackbarHost = { CustomSnackbarHost(hostState = snackBarHostState) }
     ) {
-        Box(
-            modifier = modifier.padding(it)
-        ) {
+        if (isLoading) {
+            LoadingState(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(it)
+            )
+        } else {
             LazyColumn(
                 modifier = Modifier
-                    .padding(vertical = 8.dp)
+                    .padding(
+                        top = it.calculateTopPadding() + 8.dp,
+                        bottom = it.calculateBottomPadding() + 8.dp,
+                        end = it.calculateEndPadding(LayoutDirection.Ltr) + 8.dp,
+                        start = it.calculateStartPadding(LayoutDirection.Ltr) + 8.dp,
+                    )
                     .fillMaxWidth(),
                 state = listState,
             ) {
@@ -125,12 +137,6 @@ private fun MuviListScreen(
                         onCardClick = { onMuviClick(muvi) },
                     )
                 }
-            }
-            if (isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                )
             }
         }
     }

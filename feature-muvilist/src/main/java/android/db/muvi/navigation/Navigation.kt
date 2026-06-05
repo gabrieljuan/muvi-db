@@ -21,15 +21,15 @@ fun NavGraphBuilder.muviListNavGraph(navController: NavController) {
     navigation(
         startDestination = MUVI_GENRE_LIST_ROUTE,
         route = MUVI_LIST_NAV_GRAPH_ROUTE,
-    ){
+    ) {
         composable(route = MUVI_GENRE_LIST_ROUTE) {
             GenreListRoute(navController = navController)
         }
-        composable(route = MUVI_LIST_ROUTE) {backStackEntry ->
+        composable(route = MUVI_LIST_ROUTE) { backStackEntry ->
             val genreId = backStackEntry.arguments?.getString(MUVI_LIST_GENRE_ARGS).orEmpty()
             MuviListRoute(genreId = genreId, navController = navController)
         }
-        composable(route = MUVI_DETAIL_ROUTE) {backStackEntry ->
+        composable(route = MUVI_DETAIL_ROUTE) { backStackEntry ->
             val muvi: Muvi = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 backStackEntry.arguments?.getParcelable(MUVI_DETAIL_MUVI_ARGS, Muvi::class.java)
             } else {
@@ -39,7 +39,8 @@ fun NavGraphBuilder.muviListNavGraph(navController: NavController) {
         }
     }
 }
-object MuviListNavigationRoute{
+
+object MuviListNavigationRoute {
     const val MUVI_LIST_NAV_GRAPH_ROUTE = "muviListNavGraphRoute"
     const val MUVI_GENRE_LIST_ROUTE = "muviGenreListRoute"
     const val MUVI_LIST_ROUTE = "muviListRoute"

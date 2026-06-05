@@ -21,7 +21,7 @@ plugins {
 }
 
 android {
-    namespace = "android.template.core.ui"
+    namespace = "android.db.muvi.ui"
     compileSdk = 34
 
     defaultConfig {

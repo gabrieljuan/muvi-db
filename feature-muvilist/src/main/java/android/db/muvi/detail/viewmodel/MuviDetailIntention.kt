@@ -8,6 +8,7 @@ import android.db.muvi.model.MuviTrailer
 import android.db.muvi.model.Review
 
 data class MuviDetailViewState(
+    val isLoading: Boolean = true,
     val muvi: Muvi = Muvi(),
     val trailer: MuviTrailer? = null,
     val reviewList: List<Review> = listOf(),
@@ -23,4 +24,5 @@ sealed interface MuviDetailActionResult : ActionResult {
         val reviewList: List<Review>,
         val trailer: MuviTrailer?,
     ) : MuviDetailActionResult
+    object ShowLoading: MuviDetailActionResult
 }

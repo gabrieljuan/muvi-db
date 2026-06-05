@@ -17,8 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.template.core.ui.theme.AppColor
-import com.template.core.ui.theme.AppTypography
+import android.db.muvi.ui.theme.AppColor
+import android.db.muvi.ui.theme.AppTypography
 
 @Composable
 fun MuviCardItem(

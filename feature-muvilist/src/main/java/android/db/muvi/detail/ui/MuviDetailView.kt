@@ -9,21 +9,28 @@ import android.db.muvi.detail.viewmodel.MuviDetailViewState
 import android.db.muvi.model.Muvi
 import android.db.muvi.model.MuviTrailer
 import android.db.muvi.model.Review
+import android.db.muvi.ui.theme.AppColor
+import android.db.muvi.ui.theme.AppTypography
+import android.db.muvi.ui.widget.AppBar
+import android.db.muvi.ui.widget.LoadingState
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -31,9 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
-import com.template.core.ui.theme.AppColor
-import com.template.core.ui.theme.AppTypography
-import com.template.core.ui.widget.AppBar
+import kotlinx.coroutines.launch
 
 @Composable
 fun MuviDetailRoute(
@@ -53,6 +58,7 @@ fun MuviDetailRoute(
         muvi = viewState.muvi,
         trailer = viewState.trailer,
         reviewList = viewState.reviewList,
+        isLoading = viewState.isLoading,
         onBackClick = {
             navController.navigateUp()
         }
@@ -64,10 +70,14 @@ private fun MuviDetailScreen(
     muvi: Muvi,
     trailer: MuviTrailer?,
     reviewList: List<Review>,
+    isLoading: Boolean,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val coroutineScope = rememberCoroutineScope()
+    val reviewListBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     Scaffold(
+        modifier = modifier,
         containerColor = AppColor.mist20,
         topBar = {
             AppBar(
@@ -75,15 +85,20 @@ private fun MuviDetailScreen(
                 navigationIcon = R.drawable.ic_back,
                 onClickNavigationIcon = onBackClick,
             )
-        }
+        },
     ) {
-        LazyColumn(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(it),
-            state = rememberLazyListState(),
-        ) {
-            item {
+        if (isLoading) {
+            LoadingState(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(it)
+            )
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(it),
+            ) {
                 AsyncImage(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -91,8 +106,6 @@ private fun MuviDetailScreen(
                     model = muvi.fullBackdropURL,
                     contentDescription = "muvi backdrop",
                 )
-            }
-            item {
                 Text(
                     modifier = Modifier.padding(
                         horizontal = 16.dp,
@@ -102,8 +115,6 @@ private fun MuviDetailScreen(
                     style = AppTypography.titleMediumBold,
                     color = Color.Black,
                 )
-            }
-            item {
                 Text(
                     modifier = Modifier.padding(
                         horizontal = 16.dp,
@@ -112,8 +123,6 @@ private fun MuviDetailScreen(
                     style = AppTypography.contentMediumRegular,
                     color = AppColor.mist80,
                 )
-            }
-            item {
                 Text(
                     modifier = Modifier.padding(
                         start = 16.dp,
@@ -124,8 +133,6 @@ private fun MuviDetailScreen(
                     style = AppTypography.contentMediumRegular,
                     color = AppColor.mist80,
                 )
-            }
-            item {
                 Text(
                     modifier = Modifier.padding(
                         start = 16.dp,
@@ -136,58 +143,47 @@ private fun MuviDetailScreen(
                     style = AppTypography.contentSmallRegular,
                     color = AppColor.mist100,
                 )
-            }
-            if (trailer != null) {
-                item {
+                if (trailer != null) {
+                    Text(
+                        modifier = Modifier.padding(
+                            start = 16.dp,
+                            end = 16.dp,
+                            top = 8.dp,
+                        ),
+                        text = stringResource(R.string.trailer_label),
+                        style = AppTypography.contentSmallRegular,
+                        color = AppColor.mist100,
+                    )
                     YoutubePlayerView(
                         modifier = Modifier.padding(
                             start = 16.dp,
                             end = 16.dp,
-                            top = 8.dp,
+                            top = 16.dp,
                         ),
                         videoId = trailer.key,
                     )
                 }
-            }
-            if (reviewList.isNotEmpty()) {
-                item {
-                    Text(
-                        modifier = Modifier.padding(
-                            horizontal = 16.dp,
-                            vertical = 8.dp,
-                        ),
-                        text = stringResource(id = R.string.review_label),
-                        style = AppTypography.titleMediumBold,
-                        color = AppColor.mist100,
-                    )
-                }
-                items(reviewList) {
-                    Column(
-                        modifier = Modifier.padding(
-                            start = 16.dp,
-                            end = 16.dp,
-                            top = 8.dp,
-                        )
+                if (reviewList.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        onClick = { coroutineScope.launch { reviewListBottomSheetState.show() } }
                     ) {
                         Text(
-                            modifier = Modifier.padding(
-                                top = 8.dp,
-                            ),
-                            text = it.author,
-                            style = AppTypography.titleSmallRegular,
-                            color = AppColor.mist100,
-                        )
-                        Text(
-                            modifier = Modifier.padding(
-                                top = 8.dp,
-                            ),
-                            text = it.content,
-                            style = AppTypography.contentSmallRegular,
-                            color = AppColor.mist70,
+                            text = stringResource(R.string.see_review_button),
+                            style = AppTypography.contentMediumRegular,
+                            color = AppColor.mist80,
                         )
                     }
                 }
             }
         }
+        ReviewListBottomSheet(
+            sheetState = reviewListBottomSheetState,
+            reviewList = reviewList,
+        )
+        BackHandler(onBack = onBackClick)
     }
 }

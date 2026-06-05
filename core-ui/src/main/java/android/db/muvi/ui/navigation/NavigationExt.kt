@@ -1,4 +1,4 @@
-package com.template.core.ui.navigation
+package android.db.muvi.ui.navigation
 
 import android.os.Bundle
 import androidx.core.net.toUri

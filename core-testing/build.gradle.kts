@@ -52,4 +52,9 @@ dependencies {
 
     implementation(libs.androidx.test.runner)
     implementation(libs.hilt.android.testing)
+    implementation(libs.kotlinx.coroutines.test)
+    implementation(project(":core"))
+    api(libs.slf4j)
+    api(libs.core.testing)
+    api(libs.mockk)
 }

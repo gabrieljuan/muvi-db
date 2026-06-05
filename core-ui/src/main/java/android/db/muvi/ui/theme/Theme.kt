@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.template.core.ui.theme
+package android.db.muvi.ui.theme
 
 import android.app.Activity
 import android.os.Build

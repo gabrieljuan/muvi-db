@@ -1,4 +1,4 @@
-package com.template.core.ui.widget
+package android.db.muvi.ui.widget
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -16,8 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.template.core.ui.theme.AppColor
-import com.template.core.ui.theme.AppTypography
+import android.db.muvi.ui.theme.AppColor
+import android.db.muvi.ui.theme.AppTypography
 
 @Composable
 fun CustomSnackbar(

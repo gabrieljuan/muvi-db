@@ -19,9 +19,13 @@ class MuviDetailViewModel @Inject constructor(
     override fun renderViewState(result: ActionResult?): MuviDetailViewState =
         when (result) {
             is MuviDetailActionResult.OnMuviLoaded -> getCurrentViewState().copy(
+                isLoading = false,
                 muvi = result.muvi,
                 trailer = result.trailer,
                 reviewList = result.reviewList
+            )
+            is MuviDetailActionResult.ShowLoading -> getCurrentViewState().copy(
+                isLoading = true
             )
             else -> getCurrentViewState()
         }
@@ -30,6 +34,7 @@ class MuviDetailViewModel @Inject constructor(
         liveData(viewModelDispatcher) {
             when (action) {
                 is MuviDetailViewAction.Init -> {
+                    emit(MuviDetailActionResult.ShowLoading)
                     val trailer =
                         (fetchTrailerListUseCase.getResult(FetchTrailerListUseCase.Param(action.muvi.id))
                                 as? FetchTrailerListActionResult.Success)?.trailerList?.first()
